@@ -4,7 +4,7 @@ import "./filterBlock.css"
 import useDebaunce from "../../helpers/useDebaunce";
 import { AppContext } from "../../context/appContext";
 
-const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url" }) => {
+const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url", limit = 10 }) => {
 
     // useEffect(() => { console.log(setStateName) }, [setStateName])
 
@@ -14,6 +14,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
     const { changeSelected, setCurrentPage } = useContext(AppContext);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -41,7 +42,9 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
                     setError(e.message)
             }
             finally {
-                setLoading(false);
+                if (!ignore) {
+                    setLoading(false);
+                }
             }
         }
 
@@ -57,7 +60,11 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
 
     }, [source, type]);
 
-    // TODO Добавить loading
+    useEffect(() => {
+        const resolvedData = type === "data" ? source : data
+        console.log(resolvedData.length === 0 && !loading, resolvedData)
+    }, [data, source])
+
 
     useEffect(() => {
         let result = debauncedValue;
@@ -70,9 +77,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
         setCurrentPage(1);
     }, [debauncedValue]);
 
-    // useEffect(() => {
-    //     console.log(source)
-    // }, [])
+
 
     const skillState = {
         selected: currentSelected,
@@ -80,7 +85,13 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
         isMultiple: isMultiple
     };
 
+    const resolvedData = type === "data" ? source : data
 
+    const visibleData = showAll ? resolvedData : resolvedData.slice(0, limit)
+
+    const handleShowBtnClick = () => {
+        setShowAll(!showAll)
+    }
 
     if (loading) {
         return (<>Загрузка...</>)
@@ -88,26 +99,21 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
     if (error) {
         return (<>Ошибка: {error}</>)
     }
-    if (type === "data") {
-        return (
-            <>
-                <div className="filter__block">
-                    <h4 className={`filter__title`}>{title}</h4>
-                    <div className={`filter__category`}>
-                        {source.map(({ id, title }) => <CategoryBtn skillState={skillState} key={id} id={id} name={title} />)}
-                    </div>
-                </div>
-            </>
-        )
-    }
+
+    if (resolvedData.length === 0 && !loading)
+        return null
 
     return (
         <>
             <div className="filter__block">
                 <h4 className={`filter__title`}>{title}</h4>
                 <div className={`filter__category`}>
-                    {data?.map(({ id, title }) => <CategoryBtn skillState={skillState} key={id} id={id} name={title} />)}
+                    {visibleData?.map(({ id, title }) => <CategoryBtn skillState={skillState} key={id} id={id} name={title} />)}
                 </div>
+                {resolvedData === limit ? <></>
+                    : (<button className="filter__show-btn" onClick={handleShowBtnClick}>
+                        {showAll ? "Скрыть" : "Показать все"}
+                    </button>)}
             </div>
         </>
     )

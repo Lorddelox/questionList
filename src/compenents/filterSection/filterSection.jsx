@@ -30,11 +30,11 @@ const FilterSection = () => {
             <label htmlFor="search">Поиск</label>
             <input type="text" value={inputValue} onChange={handleSearchChange} id="search" />
             <FilterBlock title={"Специализация"}
-                source={`https://api.yeatwork.ru/specializations`} filterKey={"specializationId"} isMultiple={false} />
+                source={`https://api.yeatwork.ru/specializations?limit=100000`} filterKey={"specializationId"} isMultiple={false} />
             {specializationId.length !== 0 ?
                 <>
                     <FilterBlock key={"skills"} title={"Навыки"}
-                        source={`https://api.yeatwork.ru/skills?page=1&limit=12&specializations=${specializationId[0]}`}
+                        source={`https://api.yeatwork.ru/skills?page=1&limit=12&specializations=${specializationId[0]}&limit=100000`}
                         filterKey={"skills"} />
                     {staticData.map(({ title, source, filterKey, isMultiple, type }) =>
                         <FilterBlock key={filterKey} title={title} source={source}
@@ -47,8 +47,10 @@ const FilterSection = () => {
         </aside>
     )
 }
-// DONE TODO Сменить url на data
-// Было решено оставить url тк это удобно лучше добавить пропс data и от условия делать
+
+// TODO Мне кажется я забыл сделать тут работу с keys
+
+
 export default FilterSection
 
 
