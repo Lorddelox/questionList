@@ -1,6 +1,7 @@
 import { useState } from "react"
 import "./accordionItem.css"
 import ICONS from "../../ui/icons";
+import { Link } from "react-router";
 const AccordionItem = ({ id, title = "title", answer = "description", rate = "0", complexity = "0" }) => {
     const [open, setOpen] = useState(false);
 
@@ -25,11 +26,16 @@ const AccordionItem = ({ id, title = "title", answer = "description", rate = "0"
             <div id={`accardionItem-${id}`} className={`questions__item-enter ${open ? 'questions__item-enter--open' : ''}`}>
                 <div className="questions__item-body">
                     <div className="questions__item-status">
-                        <div className="questions__item-rate">
-                            Рейтинг: <span>{rate}</span>
+                        <div className="questions__item-status-col">
+                            <div className="questions__item-rate questions__item-status-item">
+                                Рейтинг: <span>{rate}</span>
+                            </div>
+                            <div className="questions__item-complexity questions__item-status-item">
+                                Сложность: <span>{complexity}</span>
+                            </div>
                         </div>
-                        <div className="questions__item-complexity">
-                            Сложность: <span>{complexity}</span>
+                        <div className="questions__item-status-col">
+                            <Link to={`/question/${id}`}>Подробнее</Link>
                         </div>
                     </div>
                     <div className="questions__item-desc">{answer}</div>

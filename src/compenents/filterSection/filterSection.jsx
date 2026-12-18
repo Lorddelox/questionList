@@ -48,7 +48,7 @@ const FilterSection = () => {
     )
 }
 
-// TODO Мне кажется я забыл сделать тут работу с keys
+
 
 
 export default FilterSection

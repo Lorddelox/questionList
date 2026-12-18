@@ -35,10 +35,15 @@
 }
 .questions__item-status {
     display: flex;
-    font-weight: 600;
-    column-gap: 40px;
+    justify-content: space-between;
+    align-items: center;
 }
-.questions__item-status > div{
+.questions__item-status-col{
+    display: flex;
+    column-gap: 40px;
+    font-weight: 600;
+}
+.questions__item-status-item{
     display: flex;
     column-gap: 12px;
     padding: 6px 10px;

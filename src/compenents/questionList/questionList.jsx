@@ -90,5 +90,7 @@ const QuestionList = () => {
     )
 }
 
+// FIXME В принципе AccordionItem терпим но можно исправить передав data
+
 
 export default QuestionList

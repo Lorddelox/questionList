@@ -1,0 +1,17 @@
+.page-not-found{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    height: 100vh;
+    row-gap: 20px;
+}
+
+.page-not-found__text{
+    font-size: 30px;
+}
+
+.page-not-found__btn{
+    color:blue;
+}

@@ -1,0 +1,11 @@
+.back__btn{
+    display: flex;
+    color: var(--purple-700);
+    width: 80px;
+    column-gap: 3.5px;
+    margin-top: 25px;  
+}
+.back__btn-icon{
+    display: flex;
+    
+}
