@@ -64,7 +64,6 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
 
 
     useEffect(() => {
-
         if (isFirstRender.current) {
             isFirstRender.current = false;
             return;
@@ -79,7 +78,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
         setCurrentPage(1);
     }, [debauncedValue]);
 
-
+    // useEffect(() => { console.log(currentSelected) }, [currentSelected])
 
     const skillState = {
         selected: currentSelected,
