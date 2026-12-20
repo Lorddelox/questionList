@@ -1,20 +1,22 @@
-import { useContext, useEffect, useState } from "react"
-import CategoryBtn from "../filterBtn/categoryBtn"
+import { useContext, useEffect, useRef, useState } from "react"
+import FilterBtn from "../filterBtn/filterBtn"
 import "./filterBlock.css"
 import useDebaunce from "../../helpers/useDebaunce";
 import { AppContext } from "../../context/appContext";
 
 const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url", limit = 10 }) => {
 
-    // useEffect(() => { console.log(setStateName) }, [setStateName])
+    const { changeSelected, setCurrentPage, selected } = useContext(AppContext);
 
     const [data, setData] = useState([]);
-    const [currentSelected, setCurrentSelected] = useState([]);
-    const debauncedValue = useDebaunce(currentSelected, 600);
-    const { changeSelected, setCurrentPage } = useContext(AppContext);
+    const [currentSelected, setCurrentSelected] = useState(() => selected[filterKey] ?? []);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
     const [showAll, setShowAll] = useState(false);
+
+    const debauncedValue = useDebaunce(currentSelected, 600);
+
+    const isFirstRender = useRef(true);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -60,13 +62,13 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
 
     }, [source, type]);
 
-    useEffect(() => {
-        const resolvedData = type === "data" ? source : data
-        console.log(resolvedData.length === 0 && !loading, resolvedData)
-    }, [data, source])
-
 
     useEffect(() => {
+
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
         let result = debauncedValue;
 
         if (!isMultiple) {
@@ -108,7 +110,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
             <div className="filter__block">
                 <h4 className={`filter__title`}>{title}</h4>
                 <div className={`filter__category`}>
-                    {visibleData?.map(({ id, title }) => <CategoryBtn skillState={skillState} key={id} id={id} name={title} />)}
+                    {visibleData?.map(({ id, title }) => <FilterBtn skillState={skillState} key={id} id={id} name={title} />)}
                 </div>
                 {resolvedData === limit ? <></>
                     : (<button className="filter__show-btn" onClick={handleShowBtnClick}>

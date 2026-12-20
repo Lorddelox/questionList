@@ -19,4 +19,3 @@ export const router = createBrowserRouter([
 ]);
 
 
-// TODO App чет подозрительно надо будет потом чекнуть

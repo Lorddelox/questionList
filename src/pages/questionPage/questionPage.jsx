@@ -19,8 +19,9 @@ const QuestionPage = () => {
 
 
     useEffect(() => {
+        const controller = new AbortController();
+
         const fetchData = async () => {
-            const controller = new AbortController();
             try {
                 setLoading(true);
                 const res = await fetch(`https://api.yeatwork.ru/questions/public-questions/${id}`,
@@ -41,10 +42,12 @@ const QuestionPage = () => {
             }
 
         }
-        fetchData()
+        fetchData();
+
+        return () => controller.abort();
     }, []);
 
-    useEffect(() => { console.log(questionData) }, [questionData])
+
 
     if (loading) {
         return (<>Загрузка</>)

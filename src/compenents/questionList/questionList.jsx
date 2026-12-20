@@ -3,7 +3,7 @@ import AccordionItem from "../accordionItem/accordionItem"
 import "./questionList.css";
 import { AppContext } from "../../context/appContext";
 import PaginationSection from "../paginationSection/paginationSection";
-import createQueryParams from "../../helpers/createQueryParams";
+import createQueryParams from "../../helpers/createQueryParams.js";
 const QuestionList = () => {
     const [questionList, setQuestionList] = useState([]);
     const [error, setError] = useState("");
