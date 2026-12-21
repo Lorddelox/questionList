@@ -15,8 +15,9 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
     const [showAll, setShowAll] = useState(false);
 
     const debauncedValue = useDebaunce(currentSelected, 600);
-
     const isFirstRender = useRef(true);
+
+
 
     useEffect(() => {
         const controller = new AbortController();
@@ -109,7 +110,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
             <div className="filter__block">
                 <h4 className={`filter__title`}>{title}</h4>
                 <div className={`filter__category`}>
-                    {visibleData?.map(({ id, title }) => <FilterBtn skillState={skillState} key={id} id={id} name={title} />)}
+                    {visibleData?.map(({ id, title }) => <FilterBtn skillState={skillState} key={id} id={String(id)} name={title} />)}
                 </div>
                 {resolvedData === limit ? <></>
                     : (<button className="filter__show-btn" onClick={handleShowBtnClick}>
