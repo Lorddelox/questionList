@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router"
-import ICONS from "../../ui/icons";
+import { useParams } from "react-router"
 import BackNavBtn from "../../compenents/backNavBtn/backNavBtn";
 import "./questionPage.css"
 import defaultIMG from '/src/assets/defaultIMG.png';
@@ -12,9 +11,8 @@ import QuestionMetaGroup from "../../compenents/questionMetaGroup/questionMetaGr
 const QuestionPage = () => {
     const { id } = useParams();
     const [questionData, setQuestionData] = useState(null);
-    const [loading, setLoading] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const navigate = useNavigate();
     const imageSrc = questionData?.imageSrc || defaultIMG;
 
 
@@ -38,14 +36,14 @@ const QuestionPage = () => {
                 }
             }
             finally {
-                setLoading(false)
+                if (!controller.signal.aborted) setLoading(false)
             }
 
         }
         fetchData();
 
         return () => controller.abort();
-    }, []);
+    }, [id]);
 
 
 
@@ -54,10 +52,9 @@ const QuestionPage = () => {
     }
 
     if (error) {
-        console.log(<>{error}</>)
+        return (<>{error}</>)
     }
 
-    //!!! TODO это костыль для создания страницы пожалуйста убери потом
     if (questionData === null) {
         return;
     }

@@ -1,20 +1,20 @@
-import { useEffect } from "react";
+
+
 import "./filterBtn.css"
 
 const FilterBtn = ({ name, id, skillState }) => {
 
 
     const { selected, setSelected, isMultiple } = skillState;
-    const isSelected = selected.includes(id);
-
-    // useEffect(() => { console.log(selected) }, [selected])
-
+    const data = isMultiple ? selected : selected.join(",")
+    const isSelected = data.includes(id);
 
     const handleClick = () => {
-
+        console.log(String(id))
         if (!isMultiple) {
             return isSelected ? setSelected([]) : setSelected([id])
         }
+
 
         return isSelected ?
             setSelected((prev) => prev.filter((item) => item !== id)) :

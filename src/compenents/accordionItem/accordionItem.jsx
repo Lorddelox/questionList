@@ -2,9 +2,9 @@ import { useState } from "react"
 import "./accordionItem.css"
 import ICONS from "../../ui/icons";
 import { Link } from "react-router";
-const AccordionItem = ({ id, title = "title", answer = "description", rate = "0", complexity = "0" }) => {
+const AccordionItem = ({ data }) => {
     const [open, setOpen] = useState(false);
-
+    const { id, title, answer, rate, complexity } = data
     const handleToggle = () => {
         setOpen(!open)
     }

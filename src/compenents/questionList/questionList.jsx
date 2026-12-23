@@ -3,18 +3,17 @@ import AccordionItem from "../accordionItem/accordionItem"
 import "./questionList.css";
 import { AppContext } from "../../context/appContext";
 import PaginationSection from "../paginationSection/paginationSection";
-import createQueryParams from "../../helpers/createQueryParams.js";
+import { useSearchParams } from "react-router";
+
 const QuestionList = () => {
+    const [searchParams,] = useSearchParams();
+
     const [questionList, setQuestionList] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
-    const { searchTerm, selected, currentPage, setCurrentPage, totalPages, setTotalPages } = useContext(AppContext);
+    const { totalPages, setTotalPages } = useContext(AppContext);
 
 
-    const queryParams = createQueryParams(selected, {
-        title: searchTerm,
-        page: currentPage,
-    })
 
 
     useEffect(() => {
@@ -23,8 +22,9 @@ const QuestionList = () => {
         const fetchData = async () => {
             setLoading(true);
             setError(null);
+
             try {
-                const res = await fetch(`https://api.yeatwork.ru/questions/public-questions?${queryParams}&limit=10&order=ASC`, { signal: controller.signal });
+                const res = await fetch(`https://api.yeatwork.ru/questions/public-questions?${searchParams}&limit=10&order=ASC`, { signal: controller.signal });
                 const questions = await res.json();
 
                 if (!res.ok) {
@@ -57,12 +57,10 @@ const QuestionList = () => {
             controller.abort();
             ignore = true
         };
-    }, [currentPage, searchTerm, selected]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchParams]);
 
 
-    const handlePaginationClick = (page) => {
-        setCurrentPage(page)
-    }
 
     if (loading) {
         return (<>Загрузка...</>)
@@ -79,18 +77,14 @@ const QuestionList = () => {
         <>
             <ul className="questions__list">
                 {questionList.map((data) =>
-                    <AccordionItem key={data.id} id={data.id} title={data.title}
-                        answer={data.shortAnswer} rate={data.rate} complexity={data.complexity} />)}
+                    <AccordionItem key={data.id} data={data} />)}
                 {error ? <div>{error}</div> : <></>}
             </ul>
-            <PaginationSection currentPage={currentPage}
-                totalPages={totalPages}
-                handlePaginationClick={handlePaginationClick} />
+            <PaginationSection totalPages={totalPages} />
         </>
     )
 }
 
-// FIXME В принципе AccordionItem терпим но можно исправить передав data
 
 
 export default QuestionList

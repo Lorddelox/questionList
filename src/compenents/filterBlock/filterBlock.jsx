@@ -1,23 +1,23 @@
-import { useContext, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import FilterBtn from "../filterBtn/filterBtn"
 import "./filterBlock.css"
 import useDebaunce from "../../helpers/useDebaunce";
-import { AppContext } from "../../context/appContext";
+import { useSearchParams } from "react-router";
 
 const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url", limit = 10 }) => {
 
-    const { changeSelected, setCurrentPage, selected } = useContext(AppContext);
+
+    const [searchParams, setSearchParams] = useSearchParams();
+
 
     const [data, setData] = useState([]);
-    const [currentSelected, setCurrentSelected] = useState(() => selected[filterKey] ?? []);
+    const [currentSelected, setCurrentSelected] = useState(() => searchParams.get(filterKey)?.split(",") ?? []);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
     const [showAll, setShowAll] = useState(false);
 
-    const debauncedValue = useDebaunce(currentSelected, 600);
+    const debauncedValue = useDebaunce(currentSelected, 600, filterKey);
     const isFirstRender = useRef(true);
-
-
 
     useEffect(() => {
         const controller = new AbortController();
@@ -75,11 +75,22 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
             let totalValue = debauncedValue.length !== 0 ? [debauncedValue[debauncedValue.length - 1]] : [];
             result = totalValue.length !== 0 ? totalValue : []
         }
-        changeSelected(filterKey, result);
-        setCurrentPage(1);
-    }, [debauncedValue]);
+        // changeSelected(filterKey, result);
+        setSearchParams(prev => {
+            const next = new URLSearchParams(prev);
+            const joined = result.join(",");
 
-    // useEffect(() => { console.log(currentSelected) }, [currentSelected])
+            if (joined) {
+                next.set(filterKey, joined);
+            } else {
+                next.delete(filterKey);
+            }
+            next.set("page", 1)
+            return next;
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [debauncedValue, setSearchParams]);
+
 
     const skillState = {
         selected: currentSelected,
@@ -110,7 +121,7 @@ const FilterBlock = ({ source, title, filterKey, isMultiple = true, type = "url"
             <div className="filter__block">
                 <h4 className={`filter__title`}>{title}</h4>
                 <div className={`filter__category`}>
-                    {visibleData?.map(({ id, title }) => <FilterBtn skillState={skillState} key={id} id={String(id)} name={title} />)}
+                    {visibleData?.map(({ id, title }) => <FilterBtn skillState={skillState} key={id} id={decodeURIComponent(String(id))} name={title} />)}
                 </div>
                 {resolvedData === limit ? <></>
                     : (<button className="filter__show-btn" onClick={handleShowBtnClick}>
